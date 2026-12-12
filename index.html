@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Es Teh Manis Bapak – Es Teh Segar Berbagai Varian</title>
+<meta name="claude:search" content="Website warung Es Teh Manis Bapak: delapan varian es teh dengan foto, keranjang pesanan dan tombol pesan lewat WhatsApp. Ada cara pesan, cerita warung, alamat dan jam buka. Tampilan krem hangat dengan aksen oranye dan cokelat tua, seperti landing page UMKM minuman.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FAF6EF;--card:#FFFDF9;--ink:#2B1D12;--mute:#7a6652;--brand:#E8913A;--brand-ink:#fff;--green:#1f8f4e;--soft:#FCE9D3;--line:#eadfcc;--dark:#3a2212;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b130c;--card:#271b11;--ink:#f6ecde;--mute:#b9a58d;--soft:#3a2a1a;--line:#41301f;--dark:#120c07;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b130c;--card:#271b11;--ink:#f6ecde;--mute:#b9a58d;--soft:#3a2a1a;--line:#41301f;--dark:#120c07;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:18px}
+.logo img{width:36px;height:36px;border-radius:50%}
+nav{display:flex;gap:22px;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--brand)}
+.hr{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--brand);color:var(--brand-ink);padding:12px 22px;border-radius:999px;font:700 15px "DM Sans",sans-serif;border:0;cursor:pointer}
+.btn.g{background:var(--green);color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.btn.soft{background:var(--soft);color:var(--ink)}
+.ico{background:none;border:0;font-size:20px;cursor:pointer;position:relative;color:var(--ink);padding:4px}
+.ico b{position:absolute;top:-4px;right:-6px;background:var(--brand);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;display:none}
+.ico b.on{display:block}
+section{padding:64px 0}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--mute);padding:4px 12px;border-radius:999px;font-size:13px;margin-bottom:16px}
+.tag:before{content:"";display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:8px}
+h1{font-size:clamp(38px,7vw,60px)}
+h1 em{color:var(--brand)}
+.hero p{color:var(--mute);font-size:17px;max-width:46ch}
+.cta{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap}
+.stars{font-size:14px;color:var(--mute)}.stars b{color:var(--brand);letter-spacing:2px;margin-right:8px}
+.photo{position:relative;background:var(--soft);border-radius:30px;padding:14px}
+.photo img{display:block;width:100%;border-radius:22px;aspect-ratio:4/4.6;object-fit:cover}
+.chip{position:absolute;top:26px;right:26px;background:#3f5a2a;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.price{position:absolute;left:-8px;bottom:-14px;background:var(--card);border-radius:16px;padding:8px 16px;box-shadow:0 6px 18px #0002;font-size:12px;color:var(--mute)}
+.price b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 14px #0000000a}
+.feat i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;background:#e4efdc;border-radius:12px;margin-bottom:10px}
+.feat h3{font-family:"DM Sans",sans-serif;font-size:15px;font-weight:700;margin-bottom:4px}
+.feat p{margin:0;color:var(--mute);font-size:13px;line-height:1.5}
+.head{text-align:center;margin-bottom:32px}
+.head small{color:var(--mute);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.head h2{font-size:clamp(28px,5vw,42px);margin:8px 0}
+.head p{color:var(--mute);margin:0 auto;max-width:52ch}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px #0000000d}
+.pic{position:relative;background:var(--soft);display:flex;justify-content:center}
+.pic img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.pic svg{height:190px;width:auto;padding:14px 0}
+.badge{position:absolute;top:12px;left:12px;background:var(--card);color:#3f5a2a;font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font-size:18px}
+.item p{margin:0;color:var(--mute);font-size:13px;flex:1}
+.pr{font-weight:700;margin:6px 0}
+.acts{display:flex;gap:8px}
+.acts .btn{flex:1}.acts .btn.w{flex:0 0 auto}
+.dark{background:var(--dark);color:#fff6e8}
+.dark .head small{color:var(--brand)}.dark .head h2{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.steps u{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--brand);margin:0 auto 10px;text-decoration:none;font-size:22px}
+.steps span{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;color:#ffffff33}
+.steps h3{font-family:"DM Sans",sans-serif;font-size:17px;margin:2px 0}
+.steps p{margin:0;opacity:.7;font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.about .photo{padding:0;background:none}
+.about .photo img{aspect-ratio:5/3;border-radius:26px}
+.since{position:absolute;right:-10px;bottom:-16px;background:#3f5a2a;color:#fff;border-radius:16px;padding:10px 18px;font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.2}
+.since small{display:block;font:11px "DM Sans",sans-serif;opacity:.85}
+.about small.k{color:var(--mute);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.about h2{font-size:clamp(28px,4.5vw,40px);margin:8px 0 14px}
+.about p{color:var(--mute)}
+.locbg{background:#f3eadb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .locbg{background:#21160d}}
+.info{max-width:560px;margin:0 auto;background:var(--card);border-radius:22px;padding:24px;box-shadow:0 6px 18px #0000000d;display:grid;gap:14px}
+.info small{color:var(--mute);font-weight:700;letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+.info p{margin:2px 0}
+.jam{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
+.jam b{color:var(--ink)}
+footer{padding:36px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer small{display:block;font-weight:700;letter-spacing:.12em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;text-align:center}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:54px;height:54px;border-radius:50%;padding:0;font-size:24px;box-shadow:0 6px 18px #0004}
+#cart{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:20px;padding:10px 12px 10px 18px;display:none;align-items:center;gap:14px;box-shadow:0 8px 24px #0004}
+#cart.on{display:flex}#cart small{display:block;opacity:.75}
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(440px,92vw);padding:22px}
+dialog::backdrop{background:#0008}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px}
+.mode{display:flex;gap:16px;margin:12px 0;font-size:14px}.note{font-size:13px;color:var(--mute);margin:0 0 8px}.manual{font-size:13px;color:var(--mute);margin:10px 0}.manual a{color:var(--brand);text-decoration:underline}.manual input{width:70px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.res{border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}.res.ok{background:#dff3e6;color:#14532d}.res.bad{background:#fde2e2;color:#991b1b}.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:14px 0}
+@media(max-width:760px){nav{display:none}.hero,.about{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}section{padding:44px 0}footer .wrap{grid-template-columns:1fr}.logo{font-size:16px}.hr .btn{padding:9px 14px;font-size:13px}.menu{grid-template-columns:1fr 1fr;gap:12px}.pic svg{height:150px}.body{padding:12px}.item h3{font-size:16px}.acts{flex-direction:column}.acts .btn.w{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#beranda" class="logo"><img id="logo" alt="Logo">Es Teh Manis Bapak</a>
+  <nav><a href="#beranda">Beranda</a><a href="#menu">Menu</a><a href="#tentang">Tentang</a><a href="#lokasi">Lokasi</a></nav>
+  <div class="hr"><button class="ico" id="hc" aria-label="Keranjang">🛍️<b id="hn"></b></button><a class="btn g sm wa">Pesan via WA</a></div>
+</div></header>
+
+<main>
+<section id="beranda"><div class="wrap hero">
+  <div>
+    <span class="tag">Diseduh segar setiap hari</span>
+    <h1>Segar Manisnya, Bikin Hari <em>Lebih Adem</em></h1>
+    <p>Es teh racikan Bapak dengan teh pilihan dan es yang melimpah. Delapan varian, harga bersahabat, siap diantar ke rumahmu.</p>
+    <div class="cta"><a class="btn" href="#menu">Pesan Sekarang</a><a class="btn ghost" href="#menu">Lihat Menu ↓</a></div>
+    <div class="stars"><b>★★★★★</b>Langganan warga sekitar Kp. Baru</div>
+  </div>
+  <div class="photo"><img id="hero" alt="Segelas es teh manis dingin"><span class="chip">100% teh asli</span><div class="price">Mulai dari<b>Rp5.000</b></div></div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap feat">
+  <div><i>🍃</i><h3>Teh Pilihan</h3><p>Daun teh berkualitas, diseduh pekat dan wangi.</p></div>
+  <div><i>✨</i><h3>Segar Setiap Hari</h3><p>Dibuat baru tiap pagi, tanpa sisa kemarin.</p></div>
+  <div><i>👛</i><h3>Harga Bersahabat</h3><p>Mulai Rp5.000, ramah di kantong semua umur.</p></div>
+  <div><i>🛵</i><h3>Bisa Pesan Antar</h3><p>Pesan lewat WhatsApp, kami antar ke rumahmu.</p></div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <div class="head"><small>Menu kami</small><h2>Pilih Varian Favoritmu</h2><p>Semua disajikan dingin dengan es batu melimpah. Tambahkan ke keranjang untuk pesan banyak sekaligus.</p></div>
+  <div class="menu" id="menuGrid"></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="head"><small>Cara pesan</small><h2>Tiga Langkah, Langsung Adem</h2></div>
+  <div class="steps">
+    <div><u>👆</u><span>01</span><h3>Pilih varian</h3><p>Tambahkan es teh favoritmu ke keranjang, atur jumlahnya.</p></div>
+    <div><u>💬</u><span>02</span><h3>Klik pesan via WhatsApp</h3><p>Pesananmu langsung tersusun rapi, tinggal kirim.</p></div>
+    <div><u>🛵</u><span>03</span><h3>Tunggu pesananmu datang</h3><p>Kami siapkan dan antar, masih dingin dan segar.</p></div>
+  </div>
+</div></section>
+
+<section id="tentang"><div class="wrap about">
+  <div class="photo"><img id="about" alt="Bapak menuang teh ke gelas berisi es di warung"><div class="since">Sejak dulu<small>resep yang sama, rasa yang sama</small></div></div>
+  <div>
+    <small class="k">Tentang kami</small>
+    <h2>Dari Warung Kecil, dengan Hati Besar</h2>
+    <p>Es Teh Manis Bapak berawal dari kebiasaan sederhana: Bapak selalu menyeduh teh untuk tetangga yang mampir di siang yang terik. Lama-lama, banyak yang ketagihan.</p>
+    <p>Sampai sekarang, setiap gelas masih diseduh dengan cara yang sama: teh pilihan, gula secukupnya, es yang melimpah, dan senyum ramah. Seperti pulang ke rumah sendiri.</p>
+  </div>
+</div></section>
+
+<section id="lokasi" class="locbg"><div class="wrap">
+  <div class="head"><small>Lokasi</small><h2>Mampir ke Warung Bapak</h2><p>Datang langsung atau pesan antar, dua-duanya sama segarnya.</p></div>
+  <div class="info">
+    <div><small>Alamat</small><p><b>Jl. Panjang, Kp. Baru No. 16</b></p></div>
+    <div><small>Jam operasional</small><div class="jam"><span>Senin – Jumat</span><b>09.00 – 21.00</b></div><div class="jam"><span>Sabtu – Minggu</span><b>08.00 – 22.00</b></div></div>
+    <a class="btn" id="maps" target="_blank" rel="noopener" style="background:var(--dark);color:#fff">Petunjuk arah</a>
+    <a class="btn g wa">Tanya via WA</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#beranda"><img id="logo2" alt="">Es Teh Manis Bapak</a><p>Es teh segar berbagai varian, diseduh dengan hati setiap hari.</p></div>
+  <div><small>Alamat</small>Jl. Panjang, Kp. Baru No. 16</div>
+  <div><small>WhatsApp</small>+62 856-9525-2339</div>
+  <div class="copy">© 2026 Es Teh Manis Bapak. Semua hak dilindungi.</div>
+</div></footer>
+
+<a class="btn g fab wa" aria-label="Chat WhatsApp">💬</a>
+<div id="cart"><div><b id="cCount"></b><small id="cSum"></small></div><button class="btn sm" id="open">Lihat pesanan</button></div>
+
+<dialog id="dlg">
+  <h3 style="margin-bottom:10px">Pesananmu</h3>
+  <div id="lines"></div>
+  <div class="mode"><label><input type="radio" name="md" value="ambil" checked> Ambil di warung</label><label><input type="radio" name="md" value="antar"> Diantar</label></div>
+  <div id="antar" hidden>
+    <p class="note">Pengantaran maksimal <b>15 menit</b> dari warung. Lewat dari itu, transaksi tidak bisa diproses.</p>
+    <button class="btn soft sm" id="gps" type="button">📍 Cek lokasiku (GPS)</button>
+    <div class="manual">atau isi estimasi menit dari <a id="rute" target="_blank" rel="noopener">Google Maps</a>: <input id="mnt" type="number" min="1" inputmode="numeric" placeholder="menit"> <button class="btn ghost sm" id="okm" type="button">Cek</button></div>
+    <div id="res" class="res" hidden></div>
+  </div>
+  <div class="tot"><span>Total</span><span id="tot"></span></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost sm" id="close">Tutup</button><a class="btn g sm" id="send" target="_blank" rel="noopener">Pesan via WhatsApp</a></div>
+</dialog>
+
+<script>
+const IMG = {
+  "hero": "images/hero.jpg",
+  "orig": "images/orig.jpg",
+  "tawar": "images/tawar.jpg",
+  "lemon": "images/lemon.jpg",
+  "susu": "images/susu.jpg",
+  "nipis": "images/nipis.jpg",
+  "about": "images/about.jpg",
+  "logo": "images/logo.jpg",
+  "coklat": "images/coklat.jpg",
+  "milo": "images/milo.jpg",
+  "tarik": "images/tarik.jpg"
+};
+const WA = "6285695252339";
+const NAMA = "Es Teh Manis Bapak";
+const ALAMAT = "Jl. Panjang Kampung Baru No. 16";
+// Titik warung (ganti dengan koordinat tepat dari Google Maps) dan batas antar
+const SHOP = {lat:-6.1935, lng:106.7660};
+const MAX_MIN = 15, SPEED = 20, ROAD = 1.3; // batas menit, km/jam motor, faktor jalan
+const MENU = [
+  {n:"Es Teh Manis Original",d:"Resep andalan Bapak. Teh pekat, manisnya pas, dinginnya nendang.",p:5000,i:"orig",b:"Favorit"},
+  {n:"Es Teh Tawar",d:"Teh murni tanpa gula, segar dan ringan untuk teman makan.",p:5000,i:"tawar"},
+  {n:"Es Teh Lemon",d:"Perasan lemon segar bikin rasa asam-manis yang menyegarkan.",p:8000,i:"lemon"},
+  {n:"Es Teh Coklat",d:"Teh dipadu coklat yang manis dan legit, enak diminum dingin.",p:9000,i:"coklat",b:"Baru"},
+  {n:"Es Teh Susu",d:"Milk tea creamy dengan teh pilihan. Lembut di setiap tegukan.",p:10000,i:"susu"},
+  {n:"Es Teh Milo",d:"Perpaduan teh dan Milo, manis, gurih, dan bikin nagih.",p:9000,i:"milo",b:"Baru"},
+  {n:"Es Teh Jeruk Nipis",d:"Jeruk nipis segar, asamnya bikin melek di siang terik.",p:7000,i:"nipis"},
+  {n:"Es Teh Tarik",d:"Ditarik berkali-kali sampai berbusa. Kental, legit, khas.",p:9000,i:"tarik",b:"Spesial"}
+];
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+["logo","logo2"].forEach(id=>document.getElementById(id).src=IMG.logo);
+document.getElementById("hero").src=IMG.hero;
+document.getElementById("about").src=IMG.about;
+document.querySelectorAll(".wa").forEach(a=>a.href=wa("Halo "+NAMA+", saya mau pesan"));
+document.getElementById("maps").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ALAMAT);
+const cart={};let mode="ambil",eta=null,pos=null;
+const grid=document.getElementById("menuGrid");
+grid.innerHTML=MENU.map((m,i)=>`<div class="item"><div class="pic">${m.b?`<span class="badge">${m.b}</span>`:""}<img src="${IMG[m.i]}" alt="${m.n}"></div><div class="body"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${rp(m.p)}</div><div class="acts"><button class="btn soft sm" data-i="${i}">＋ Tambah</button><button class="btn sm w" data-o="${i}">Pesan</button></div></div></div>`).join("");
+grid.onclick=e=>{const d=e.target.dataset;if(d.i!==undefined){cart[d.i]=(cart[d.i]||0)+1;draw()}if(d.o!==undefined){cart[d.o]=(cart[d.o]||0)+1;draw();dlg.showModal()}};
+const dlg=document.getElementById("dlg");
+function draw(){
+  const ids=Object.keys(cart).filter(i=>cart[i]>0);
+  const qty=ids.reduce((s,i)=>s+cart[i],0),sum=ids.reduce((s,i)=>s+cart[i]*MENU[i].p,0);
+  document.getElementById("cart").classList.toggle("on",qty>0);
+  const hn=document.getElementById("hn");hn.textContent=qty;hn.classList.toggle("on",qty>0);
+  document.getElementById("cCount").textContent=qty+" gelas";
+  document.getElementById("cSum").textContent=rp(sum);
+  document.getElementById("lines").innerHTML=ids.map(i=>`<div class="ln"><span>${MENU[i].n}<br><small style="color:var(--mute)">${rp(MENU[i].p)}</small></span><span class="qty"><button data-m="${i}">−</button>${cart[i]}<button data-a="${i}">+</button></span></div>`).join("")||"<p>Keranjang masih kosong.</p>";
+  document.getElementById("tot").textContent=rp(sum);
+  const msg="Halo "+NAMA+", saya mau pesan:\n"+ids.map(i=>"- "+MENU[i].n+" x"+cart[i]).join("\n")+"\nTotal: "+rp(sum);
+  const sendEl=document.getElementById("send");
+  const antar=mode==="antar", okAntar=!antar||(eta!==null&&eta<=MAX_MIN);
+  sendEl.href=okAntar&&qty?wa(msg+"\nPengiriman: "+(antar?"Diantar (estimasi "+eta+" menit)"+(pos?"\nLokasi: https://maps.google.com/?q="+pos:""):"Ambil di warung")):"#";
+  sendEl.setAttribute("aria-disabled",String(!(okAntar&&qty)));
+  if(!qty&&dlg.open)dlg.close();
+}
+document.getElementById("lines").onclick=e=>{const d=e.target.dataset;if(d.a)cart[d.a]++;if(d.m)cart[d.m]--;draw()};
+document.getElementById("open").onclick=document.getElementById("hc").onclick=()=>{draw();dlg.showModal()};
+function show(min,txt){eta=min;const r=document.getElementById("res");r.hidden=false;
+  if(min<=MAX_MIN){r.className="res ok";r.textContent="✅ Dalam jangkauan antar ("+txt+"). Silakan lanjut pesan."}
+  else{r.className="res bad";r.textContent="❌ Transaksi gagal: lokasimu "+txt+", melewati batas antar "+MAX_MIN+" menit dari warung. Silakan ambil di warung."}
+  draw()}
+document.querySelectorAll("input[name=md]").forEach(r=>r.onchange=e=>{mode=e.target.value;document.getElementById("antar").hidden=mode!=="antar";draw()});
+document.getElementById("rute").href="https://www.google.com/maps/dir/?api=1&origin="+SHOP.lat+","+SHOP.lng+"&travelmode=motorcycle";
+document.getElementById("okm").onclick=()=>{const v=parseFloat(document.getElementById("mnt").value);if(!(v>0))return;pos=null;show(Math.round(v),"estimasi "+Math.round(v)+" menit")};
+document.getElementById("gps").onclick=()=>{
+  const r=document.getElementById("res");r.hidden=false;r.className="res";r.textContent="Mengecek lokasi...";
+  if(!navigator.geolocation){r.textContent="GPS tidak tersedia. Isi estimasi menit secara manual.";return}
+  navigator.geolocation.getCurrentPosition(p=>{
+    const R=6371,rad=x=>x*Math.PI/180,a=rad(p.coords.latitude-SHOP.lat),b=rad(p.coords.longitude-SHOP.lng);
+    const h=Math.sin(a/2)**2+Math.cos(rad(SHOP.lat))*Math.cos(rad(p.coords.latitude))*Math.sin(b/2)**2;
+    const km=2*R*Math.asin(Math.sqrt(h)),min=Math.max(1,Math.round(km*ROAD/SPEED*60));
+    pos=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);
+    show(min,"sekitar "+km.toFixed(1)+" km, estimasi "+min+" menit")
+  },()=>{r.className="res bad";r.textContent="Lokasi tidak bisa dibaca. Izinkan akses lokasi, atau isi estimasi menit secara manual."},{timeout:10000})};
+document.getElementById("close").onclick=()=>dlg.close();
+draw();
+</script>
+</body>
+</html>
