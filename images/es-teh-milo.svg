@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#dce8ca"/><stop offset="1" stop-color="#8ea674"/></linearGradient><linearGradient id="tea" x2="0" y2="1"><stop stop-color="#946343"/><stop offset="1" stop-color="#513923"/></linearGradient></defs>
+  <rect width="400" height="400" rx="36" fill="url(#bg)"/><path d="M0 295q90-60 180 0t220-5v110H0z" fill="#e8eedb" opacity=".6"/><ellipse cx="197" cy="343" rx="105" ry="17" fill="#34482b" opacity=".17"/>
+  <path d="M119 107h158l-18 213H137z" fill="#fffdf8" fill-opacity=".75" stroke="#fff" stroke-width="8"/><path d="M129 176h138l-11 132H140z" fill="url(#tea)"/><path d="M143 103c33 11 76 11 109 0v36H143z" fill="#e7d0ac"/>
+  <g fill="#fff" fill-opacity=".86" stroke="#d7e9e9" stroke-width="3"><rect x="149" y="188" width="46" height="52" rx="10" transform="rotate(-8 149 188)"/><rect x="211" y="194" width="43" height="48" rx="10" transform="rotate(12 211 194)"/><rect x="173" y="259" width="52" height="43" rx="10"/></g>
+  <path d="m239 103 20-48" stroke="#fff7df" stroke-width="10" stroke-linecap="round"/><path d="M82 112h42v70H82z" rx="7" fill="#477544"/><path d="M88 128h30v7H88zm0 12h30v7H88z" fill="#f4d77b"/><text x="103" y="164" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700" font-size="12">MILO</text>
+</svg>

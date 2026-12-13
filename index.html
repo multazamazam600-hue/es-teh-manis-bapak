@@ -182,9 +182,8 @@ dialog::backdrop{background:#0008}
   <div id="lines"></div>
   <div class="mode"><label><input type="radio" name="md" value="ambil" checked> Ambil di warung</label><label><input type="radio" name="md" value="antar"> Diantar</label></div>
   <div id="antar" hidden>
-    <p class="note">Pengantaran maksimal <b>15 menit</b> dari warung. Lewat dari itu, transaksi tidak bisa diproses.</p>
-    <button class="btn soft sm" id="gps" type="button">📍 Cek lokasiku (GPS)</button>
-    <div class="manual">atau isi estimasi menit dari <a id="rute" target="_blank" rel="noopener">Google Maps</a>: <input id="mnt" type="number" min="1" inputmode="numeric" placeholder="menit"> <button class="btn ghost sm" id="okm" type="button">Cek</button></div>
+    <p class="note">Pengantaran maksimal jarak <b>6,7 km</b> dari warung. Lewat dari itu, transaksi tidak bisa diproses.</p>
+    <div class="manual">Isi jarak (km) dari warung lewat <a id="rute" target="_blank" rel="noopener">Google Maps</a>: <input id="mnt" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="km"> <button class="btn ghost sm" id="okm" type="button">Cek</button></div>
     <div id="res" class="res" hidden></div>
   </div>
   <div class="tot"><span>Total</span><span id="tot"></span></div>
@@ -193,24 +192,23 @@ dialog::backdrop{background:#0008}
 
 <script>
 const IMG = {
-  "hero": "images/tea.svg",
-  "orig": "images/tea.svg",
-  "tawar": "images/tea.svg",
-  "lemon": "images/tea.svg",
-  "susu": "images/tea.svg",
-  "nipis": "images/tea.svg",
-  "about": "images/tea.svg",
+  "hero": "images/es-teh-original.svg",
+  "orig": "images/es-teh-original.svg",
+  "tawar": "images/es-teh-tawar.svg",
+  "lemon": "images/es-teh-lemon.svg",
+  "susu": "images/es-teh-susu.svg",
+  "nipis": "images/es-teh-nipis.svg",
+  "about": "images/about-warung.svg",
   "logo": "images/logo.jpg",
-  "coklat": "images/tea.svg",
-  "milo": "images/tea.svg",
-  "tarik": "images/tea.svg"
+  "coklat": "images/es-teh-coklat.svg",
+  "milo": "images/es-teh-milo.svg",
+  "tarik": "images/es-teh-tarik.svg"
 };
 const WA = "6285695252339";
 const NAMA = "Es Teh Manis Bapak";
 const ALAMAT = "Jl. Panjang Kampung Baru No. 16";
-// Titik warung (ganti dengan koordinat tepat dari Google Maps) dan batas antar
-const SHOP = {lat:-6.1935, lng:106.7660};
-const MAX_MIN = 15, SPEED = 20, ROAD = 1.3; // batas menit, km/jam motor, faktor jalan
+const MAPS = "https://maps.app.goo.gl/zhkr9935FPsLHQudA";
+const MAX_KM = 6.7;
 const MENU = [
   {n:"Es Teh Manis Original",d:"Resep andalan Bapak. Teh pekat, manisnya pas, dinginnya nendang.",p:5000,i:"orig",b:"Favorit"},
   {n:"Es Teh Tawar",d:"Teh murni tanpa gula, segar dan ringan untuk teman makan.",p:5000,i:"tawar"},
@@ -227,8 +225,8 @@ const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 document.getElementById("hero").src=IMG.hero;
 document.getElementById("about").src=IMG.about;
 document.querySelectorAll(".wa").forEach(a=>a.href=wa("Halo "+NAMA+", saya mau pesan"));
-document.getElementById("maps").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ALAMAT);
-const cart={};let mode="ambil",eta=null,pos=null;
+document.getElementById("maps").href=MAPS;
+const cart={};let mode="ambil",jarakKm=null;
 const grid=document.getElementById("menuGrid");
 grid.innerHTML=MENU.map((m,i)=>`<div class="item"><div class="pic">${m.b?`<span class="badge">${m.b}</span>`:""}<img src="${IMG[m.i]}" alt="${m.n}"></div><div class="body"><h3>${m.n}</h3><p>${m.d}</p><div class="pr">${rp(m.p)}</div><div class="acts"><button class="btn soft sm" data-i="${i}">＋ Tambah</button><button class="btn sm w" data-o="${i}">Pesan</button></div></div></div>`).join("");
 grid.onclick=e=>{const d=e.target.dataset;if(d.i!==undefined){cart[d.i]=(cart[d.i]||0)+1;draw()}if(d.o!==undefined){cart[d.o]=(cart[d.o]||0)+1;draw();dlg.showModal()}};
@@ -244,30 +242,24 @@ function draw(){
   document.getElementById("tot").textContent=rp(sum);
   const msg="Halo "+NAMA+", saya mau pesan:\n"+ids.map(i=>"- "+MENU[i].n+" x"+cart[i]).join("\n")+"\nTotal: "+rp(sum);
   const sendEl=document.getElementById("send");
-  const antar=mode==="antar", okAntar=!antar||(eta!==null&&eta<=MAX_MIN);
-  sendEl.href=okAntar&&qty?wa(msg+"\nPengiriman: "+(antar?"Diantar (estimasi "+eta+" menit)"+(pos?"\nLokasi: https://maps.google.com/?q="+pos:""):"Ambil di warung")):"#";
+  const antar=mode==="antar", okAntar=!antar||(jarakKm!==null&&jarakKm<=MAX_KM);
+  sendEl.href=okAntar&&qty?wa(msg+"\nPengiriman: "+(antar?"Diantar ("+jarakKm.toLocaleString("id-ID")+" km dari warung)":"Ambil di warung")):"#";
   sendEl.setAttribute("aria-disabled",String(!(okAntar&&qty)));
   if(!qty&&dlg.open)dlg.close();
 }
 document.getElementById("lines").onclick=e=>{const d=e.target.dataset;if(d.a)cart[d.a]++;if(d.m)cart[d.m]--;draw()};
 document.getElementById("open").onclick=document.getElementById("hc").onclick=()=>{draw();dlg.showModal()};
-function show(min,txt){eta=min;const r=document.getElementById("res");r.hidden=false;
-  if(min<=MAX_MIN){r.className="res ok";r.textContent="✅ Dalam jangkauan antar ("+txt+"). Silakan lanjut pesan."}
-  else{r.className="res bad";r.textContent="❌ Transaksi gagal: lokasimu "+txt+", melewati batas antar "+MAX_MIN+" menit dari warung. Silakan ambil di warung."}
+function show(km,txt){const r=document.getElementById("res");r.hidden=false;
+  if(km<=MAX_KM){r.className="res ok";r.textContent="✅ Dalam jangkauan antar (berjarak "+txt+"). Silakan lanjut pesan."}
+  else{r.className="res bad";r.textContent="❌ Transaksi gagal: lokasimu berjarak "+txt+", melewati batas antar "+MAX_KM.toLocaleString("id-ID")+" km dari warung. Silakan ambil di warung."}
   draw()}
 document.querySelectorAll("input[name=md]").forEach(r=>r.onchange=e=>{mode=e.target.value;document.getElementById("antar").hidden=mode!=="antar";draw()});
-document.getElementById("rute").href="https://www.google.com/maps/dir/?api=1&origin="+SHOP.lat+","+SHOP.lng+"&travelmode=motorcycle";
-document.getElementById("okm").onclick=()=>{const v=parseFloat(document.getElementById("mnt").value);if(!(v>0))return;pos=null;show(Math.round(v),"estimasi "+Math.round(v)+" menit")};
-document.getElementById("gps").onclick=()=>{
-  const r=document.getElementById("res");r.hidden=false;r.className="res";r.textContent="Mengecek lokasi...";
-  if(!navigator.geolocation){r.textContent="GPS tidak tersedia. Isi estimasi menit secara manual.";return}
-  navigator.geolocation.getCurrentPosition(p=>{
-    const R=6371,rad=x=>x*Math.PI/180,a=rad(p.coords.latitude-SHOP.lat),b=rad(p.coords.longitude-SHOP.lng);
-    const h=Math.sin(a/2)**2+Math.cos(rad(SHOP.lat))*Math.cos(rad(p.coords.latitude))*Math.sin(b/2)**2;
-    const km=2*R*Math.asin(Math.sqrt(h)),min=Math.max(1,Math.round(km*ROAD/SPEED*60));
-    pos=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);
-    show(min,"sekitar "+km.toFixed(1)+" km, estimasi "+min+" menit")
-  },()=>{r.className="res bad";r.textContent="Lokasi tidak bisa dibaca. Izinkan akses lokasi, atau isi estimasi menit secara manual."},{timeout:10000})};
+document.getElementById("rute").href=MAPS;
+document.getElementById("okm").onclick=()=>{
+  const v=parseFloat(document.getElementById("mnt").value);
+  if(!(v>0)){jarakKm=null;draw();const r=document.getElementById("res");r.hidden=false;r.className="res bad";r.textContent="Masukkan jarak dalam km yang valid.";return}
+  jarakKm=v;show(v,v.toLocaleString("id-ID")+" km")
+};
 document.getElementById("close").onclick=()=>dlg.close();
 draw();
 </script>

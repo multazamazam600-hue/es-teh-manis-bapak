@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8e7d4"/><stop offset="1" stop-color="#d8a87b"/></linearGradient><linearGradient id="tea" x2="0" y2="1"><stop stop-color="#d5aa78"/><stop offset="1" stop-color="#a66c43"/></linearGradient></defs>
+  <rect width="400" height="400" rx="36" fill="url(#bg)"/><circle cx="317" cy="89" r="47" fill="#fff4e8" opacity=".55"/><ellipse cx="197" cy="343" rx="105" ry="17" fill="#61422d" opacity=".17"/>
+  <path d="M119 107h158l-18 213H137z" fill="#fffdf8" fill-opacity=".78" stroke="#fff" stroke-width="8"/><path d="M129 174h138l-11 134H140z" fill="url(#tea)"/>
+  <path d="M143 103c33 11 76 11 109 0v36H143z" fill="#f4dfc8"/><path d="M143 174h124v21c-38 12-82 14-124 0z" fill="#f0ddc4" opacity=".7"/>
+  <g fill="#fff" fill-opacity=".9" stroke="#d7e9e9" stroke-width="3"><rect x="149" y="198" width="46" height="49" rx="10" transform="rotate(-9 149 198)"/><rect x="211" y="201" width="43" height="46" rx="10" transform="rotate(10 211 201)"/><rect x="171" y="264" width="53" height="39" rx="10"/></g>
+  <path d="m239 103 20-48" stroke="#fff7df" stroke-width="10" stroke-linecap="round"/><path d="M80 278q25-30 50 0-25 30-50 0" fill="#fff4e8" opacity=".7"/>
+</svg>
