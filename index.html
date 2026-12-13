@@ -101,6 +101,7 @@ dialog::backdrop{background:#0008}
 .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px}
+.customer{display:grid;gap:5px;margin:12px 0;font-size:14px;font-weight:700}.customer input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:400}
 .mode{display:flex;gap:16px;margin:12px 0;font-size:14px}.note{font-size:13px;color:var(--mute);margin:0 0 8px}.manual{font-size:13px;color:var(--mute);margin:10px 0}.manual a{color:var(--brand);text-decoration:underline}.manual input{width:70px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.res{border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}.res.ok{background:#dff3e6;color:#14532d}.res.bad{background:#fde2e2;color:#991b1b}.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
 .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:14px 0}
 @media(max-width:760px){nav{display:none}.hero,.about{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}section{padding:44px 0}footer .wrap{grid-template-columns:1fr}.logo{font-size:16px}.hr .btn{padding:9px 14px;font-size:13px}.menu{grid-template-columns:1fr 1fr;gap:12px}.pic svg{height:150px}.body{padding:12px}.item h3{font-size:16px}.acts{flex-direction:column}.acts .btn.w{flex:1}}
@@ -180,6 +181,7 @@ dialog::backdrop{background:#0008}
 <dialog id="dlg">
   <h3 style="margin-bottom:10px">Pesananmu</h3>
   <div id="lines"></div>
+  <label class="customer" for="buyerName">Nama pembeli <span><input id="buyerName" type="text" autocomplete="name" maxlength="80" placeholder="Masukkan nama pembeli" required></span></label>
   <div class="mode"><label><input type="radio" name="md" value="ambil" checked> Ambil di warung</label><label><input type="radio" name="md" value="antar"> Diantar</label></div>
   <div id="antar" hidden>
     <p class="note">Pengantaran maksimal jarak <b>6,7 km</b> dari warung. Lewat dari itu, transaksi tidak bisa diproses.</p>
@@ -240,14 +242,17 @@ function draw(){
   document.getElementById("cSum").textContent=rp(sum);
   document.getElementById("lines").innerHTML=ids.map(i=>`<div class="ln"><span>${MENU[i].n}<br><small style="color:var(--mute)">${rp(MENU[i].p)}</small></span><span class="qty"><button data-m="${i}">−</button>${cart[i]}<button data-a="${i}">+</button></span></div>`).join("")||"<p>Keranjang masih kosong.</p>";
   document.getElementById("tot").textContent=rp(sum);
-  const msg="Halo "+NAMA+", saya mau pesan:\n"+ids.map(i=>"- "+MENU[i].n+" x"+cart[i]).join("\n")+"\nTotal: "+rp(sum);
+  const buyerName=document.getElementById("buyerName").value.trim();
+  const msg="Halo "+NAMA+", saya mau pesan:\nNama pembeli: "+buyerName+"\n"+ids.map(i=>"- "+MENU[i].n+" x"+cart[i]).join("\n")+"\nTotal: "+rp(sum);
   const sendEl=document.getElementById("send");
   const antar=mode==="antar", okAntar=!antar||(jarakKm!==null&&jarakKm<=MAX_KM);
-  sendEl.href=okAntar&&qty?wa(msg+"\nPengiriman: "+(antar?"Diantar ("+jarakKm.toLocaleString("id-ID")+" km dari warung)":"Ambil di warung")):"#";
-  sendEl.setAttribute("aria-disabled",String(!(okAntar&&qty)));
+  const ready=Boolean(buyerName&&okAntar&&qty);
+  sendEl.href=ready?wa(msg+"\nPengiriman: "+(antar?"Diantar ("+jarakKm.toLocaleString("id-ID")+" km dari warung)":"Ambil di warung")):"#";
+  sendEl.setAttribute("aria-disabled",String(!ready));
   if(!qty&&dlg.open)dlg.close();
 }
 document.getElementById("lines").onclick=e=>{const d=e.target.dataset;if(d.a)cart[d.a]++;if(d.m)cart[d.m]--;draw()};
+document.getElementById("buyerName").oninput=draw;
 document.getElementById("open").onclick=document.getElementById("hc").onclick=()=>{draw();dlg.showModal()};
 function show(km,txt){const r=document.getElementById("res");r.hidden=false;
   if(km<=MAX_KM){r.className="res ok";r.textContent="✅ Dalam jangkauan antar (berjarak "+txt+"). Silakan lanjut pesan."}
